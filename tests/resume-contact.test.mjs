@@ -16,7 +16,7 @@ test("the web CV reflects the supplied education and research history in all thr
   const i18n = loadI18n();
   const expected = {
     en: {
-      education: ["Feb 2024 - Expected Feb 2027", "Jul 2025 - Aug 2025", "Jan 2026 - Feb 2026"],
+      education: ["Feb 2024 - Dec 2026", "Jul 2025 - Aug 2025", "Jan 2026 - Feb 2026"],
       experience: [
         ["Feb 2026 - Jun 2026", /HCI Research Assistant/i],
         ["Feb 2025 - Jul 2025", /UX Design Intern/i],
@@ -26,7 +26,7 @@ test("the web CV reflects the supplied education and research history in all thr
       languages: /Mandarin Chinese.*English.*Japanese/i,
     },
     zh: {
-      education: ["2024年2月 - 预计2027年2月", "2025年7月 - 2025年8月", "2026年1月 - 2026年2月"],
+      education: ["2024年2月 - 2026年12月", "2025年7月 - 2025年8月", "2026年1月 - 2026年2月"],
       experience: [
         ["2026年2月 - 2026年6月", /HCI 研究助理/],
         ["2025年2月 - 2025年7月", /UI\/UX 设计实习生/],
@@ -36,7 +36,7 @@ test("the web CV reflects the supplied education and research history in all thr
       languages: /普通话.*英语.*日语/,
     },
     ja: {
-      education: ["2024年2月 - 2027年2月修了予定", "2025年7月 - 2025年8月", "2026年1月 - 2026年2月"],
+      education: ["2024年2月 - 2026年12月", "2025年7月 - 2025年8月", "2026年1月 - 2026年2月"],
       experience: [
         ["2026年2月 - 2026年6月", /HCIリサーチアシスタント/],
         ["2025年2月 - 2025年7月", /UI\/UXデザイン・インターン/],

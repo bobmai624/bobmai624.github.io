@@ -23,17 +23,19 @@ test("the public summary presents AI ethics and policy as a developing research 
   assert.match(copy.ja.site.aboutParagraphTwo, /政策/);
 });
 
-test("the CV connects existing UX and HCI methods to the new research direction without overstating expertise", () => {
+test("the CV describes a proposed study of how readers interpret AI-use disclosures in Japanese essays", () => {
   const copy = loadCopy();
+  const concepts = {
+    en: [/proposed research/i, /readers in Japan/i, /AI.use disclosures/i, /writing records/i, /credibility/i],
+    zh: [/研究/, /日本/, /AI/, /写作记录|写作过程记录/, /信任|可信度/],
+    ja: [/研究/, /日本/, /AI/, /執筆記録|執筆過程の記録|作成記録/, /信頼/],
+  };
 
-  assert.match(copy.en.site.resumeFocus, /UX\/HCI Research/i);
-  assert.match(copy.en.site.resumeFocus, /AI Ethics and Policy/i);
-  assert.match(copy.en.site.resumeProfileTwo, /research direction/i);
-  assert.match(copy.en.site.resumeProfileTwo, /rather than.*completed|not.*claim/i);
-  assert.match(copy.zh.site.resumeProfileTwo, /研究方向/);
-  assert.match(copy.zh.site.resumeProfileTwo, /并不|而不是|尚未/);
-  assert.match(copy.ja.site.resumeProfileTwo, /研究方向/);
-  assert.match(copy.ja.site.resumeProfileTwo, /実績.*主張|専門家.*主張|完了した研究/);
+  for (const [language, terms] of Object.entries(concepts)) {
+    for (const term of terms) {
+      assert.match(copy[language].site.resumeProfileTwo, term, language);
+    }
+  }
 });
 
 test("static metadata identifies the same research direction", () => {

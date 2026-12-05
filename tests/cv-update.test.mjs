@@ -40,23 +40,26 @@ test("the English web CV mirrors the supplied two-page CV without old resume-onl
   const site = loadPortfolioCopy().en.site;
 
   assert.match(cvHtml, /<h1 id="resume-title">MAI BOWEN<\/h1>/);
+  const header = cvHtml.slice(0, cvHtml.indexOf("</header>"));
+  assert.match(header, /<a\b[^>]*href="https:\/\/bobmai624\.github\.io\/"/);
   assert.doesNotMatch(cvHtml, /data-i18n="experienceFour/);
   assert.doesNotMatch(cvHtml, /0449 024 862|mai205204/);
   assert.doesNotMatch(cvHtml, /resume-footer/);
 
-  assert.equal(site.resumeFocus, "UX/HCI Research | AI Ethics and Policy");
+  assert.equal(site.resumeFocus, "User Experience Design | HCI Research | Product Management");
+  assert.equal(site.educationOneFocus, "Major: User Experience Design");
   assert.equal(
     site.resumeProfileOne,
-    "Bachelor of Design candidate at the University of Melbourne, with completed coursework and practical experience in applied psychology, UX research, interaction design, and mixed methods. My work has included questionnaire development, interviews, usability testing, survey-data cleaning, initial descriptive analysis, open-text coding, research reporting, and interactive Figma prototyping.",
+    "I graduated from the University of Melbourne with a Bachelor of Design, majoring in User Experience Design. I work as a product manager at Linghang Education & Migration Service, where I design AI-assisted workflows for employer research. As an HCI research assistant at the university, I helped design a course questionnaire and coded students’ written feedback. In my own coursework, I used ChatGPT to revise the wording of my Booking.com review. Writing the AI-use declaration made me wonder whether a reader could tell that I had made the observations myself.",
   );
   assert.equal(
     site.resumeProfileTwo,
-    "My current research direction is AI ethics and technology policy. I am interested in how conversational and decision-support systems influence users’ choices, especially when commercial incentives, hidden persuasion or unclear system boundaries are involved. Through further study, I hope to examine user autonomy, transparency and accountability by combining UX research with policy analysis. This is a direction I want to develop rather than a claim of completed policy expertise.",
+    "My proposed research asks how readers in Japan interpret AI-use disclosures in Japanese essays. Two essays can contain similar proportions of AI-drafted text even if AI drafted a central claim in one and a transition in the other. I plan to test whether a percentage or a description of AI’s role helps readers identify who drafted those passages. I will check their answers against writing records and separately examine how each disclosure affects their judgements of the writer’s credibility.",
   );
 
   assert.deepEqual(
     [site.educationOneDate, site.educationTwoDate, site.educationThreeDate],
-    ["Feb 2024 - Expected Feb 2027", "Jul 2025 - Aug 2025", "Jan 2026 - Feb 2026"],
+    ["Feb 2024 - Dec 2026", "Jul 2025 - Aug 2025", "Jan 2026 - Feb 2026"],
   );
   assert.deepEqual(
     [site.experienceOneDate, site.experienceTwoDate, site.experienceThreeDate],
