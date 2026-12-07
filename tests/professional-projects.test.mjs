@@ -34,22 +34,17 @@ test("the professional projects remain independent cases in their requested cate
 test("each new case has a complete visual and evidence record", () => {
   const window = loadPortfolio();
 
-  for (const id of ["ai-for-education", "linghang"]) {
-    const project = window.PORTFOLIO_PROJECTS.find((item) => item.id === id);
-    assert.ok(project.cover?.src.endsWith(".svg"), `${id} needs an SVG cover`);
-    assert.ok(fs.existsSync(project.cover.src), `${project.cover.src} is missing`);
-    assert.ok(project.media.length >= 2, `${id} needs cover and process visuals`);
-    for (const item of project.media) {
-      assert.ok(fs.existsSync(item.src), `${item.src} is missing`);
-    }
-    assert.equal(project.sections.length, 3, `${id} needs a three-part case narrative`);
-  }
-
   const education = window.PORTFOLIO_PROJECTS.find((item) => item.id === "ai-for-education");
+  assert.ok(education.cover?.src.endsWith(".svg"), "Education needs an SVG cover");
+  assert.ok(fs.existsSync(education.cover.src));
+  assert.ok(education.media.length >= 2, "Education needs cover and process visuals");
+  for (const item of education.media) assert.ok(fs.existsSync(item.src), `${item.src} is missing`);
+  assert.equal(education.sections.length, 3, "Education needs a three-part case narrative");
   const educationSources = Array.from(education.sources, (source) => source.href);
   assert.equal(educationSources[0], "files/course-feedback-survey.pdf");
   assert.equal(educationSources.filter((href) => href.startsWith("https://")).length, 3);
   const linghang = window.PORTFOLIO_PROJECTS.find((item) => item.id === "linghang");
+  assert.ok(linghang.cover?.src && fs.existsSync(linghang.cover.src));
   assert.equal(linghang.sources.length, 0, "Linghang must not publish confidential work files");
 
   const tidyTeddy = window.PORTFOLIO_PROJECTS.find((item) => item.id === "tidyteddy");
@@ -88,7 +83,11 @@ test("English, Chinese and Japanese expose complete project pages for all three 
       assert.ok(project.meaning?.trim(), `${language}.${id} needs a reflection`);
       assert.ok(project.role?.trim(), `${language}.${id} needs a responsibility statement`);
       assert.ok(project.methods?.length, `${language}.${id} needs methods`);
-      assert.equal(project.sections?.length, 3, `${language}.${id} needs three sections`);
+      if (id === "linghang") {
+        assert.ok(project.linghangStudy?.action && project.linghangStudy.learn);
+      } else {
+        assert.equal(project.sections?.length, 3, `${language}.${id} needs three sections`);
+      }
       for (const key of ["context", "ownership", "contribution", "evidence", "outcome", "limitation"]) {
         assert.ok(facts?.[key]?.trim(), `${language}.${id} needs caseFacts.${key}`);
       }

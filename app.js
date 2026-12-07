@@ -898,6 +898,23 @@
       </section>`;
   }
 
+  function caseOverviewMarkup(project) {
+    return `
+        <section class="case-overview" aria-label="${currentUi.projectOverview}">
+          <p class="case-overview-label">${currentUi.overview}</p>
+          <p class="case-summary">${project.summary}</p>
+          <dl class="case-meta">
+            <div><dt>${currentUi.context}</dt><dd>${project.caseFacts.context}</dd></div>
+            <div><dt>${currentUi.ownership}</dt><dd>${project.caseFacts.ownership}</dd></div>
+            <div><dt>${currentUi.myContribution}</dt><dd>${project.caseFacts.contribution}</dd></div>
+            <div><dt>${currentUi.evidence}</dt><dd>${project.caseFacts.evidence}</dd></div>
+            <div><dt>${currentUi.outcome}</dt><dd>${project.caseFacts.outcome}</dd></div>
+            ${project.caseFacts.limitation ? `<div><dt>${currentUi.limitation}</dt><dd>${project.caseFacts.limitation}</dd></div>` : ""}
+            <div><dt>${currentUi.methods}</dt><dd>${project.methods.join(" · ")}</dd></div>
+          </dl>
+        </section>`;
+  }
+
   function renderCaseStudy(project) {
     const index = projectIndex(project.id);
     const nextProject = orderedProjects[(index + 1) % orderedProjects.length];
@@ -943,26 +960,15 @@
             <p>${project.year}</p>
           </div>
           <h1 id="case-title">${project.displayTitle || project.title}</h1>
+          ${project.linghangStudy ? `<p class="linghang-role">${project.linghangStudy.role}</p>` : ""}
           ${project.futuresStudy
             ? `<div class="case-proposition"><p>${project.meaning}</p>
                 <button type="button" class="futures-statement-jump" aria-controls="futures-statements">${project.futuresStudy.statements.jump} <span aria-hidden="true">↓</span></button></div>`
-            : `<p class="case-proposition">${project.meaning}</p>`}
+            : `<p class="case-proposition">${project.linghangStudy?.intro || project.meaning}</p>`}
         </header>
         ${project.futuresStudy ? caseComponents.futuresForecasts(project) : ""}
 
-        <section class="case-overview" aria-label="${currentUi.projectOverview}">
-          <p class="case-overview-label">${currentUi.overview}</p>
-          <p class="case-summary">${project.summary}</p>
-          <dl class="case-meta">
-            <div><dt>${currentUi.context}</dt><dd>${project.caseFacts.context}</dd></div>
-            <div><dt>${currentUi.ownership}</dt><dd>${project.caseFacts.ownership}</dd></div>
-            <div><dt>${currentUi.myContribution}</dt><dd>${project.caseFacts.contribution}</dd></div>
-            <div><dt>${currentUi.evidence}</dt><dd>${project.caseFacts.evidence}</dd></div>
-            <div><dt>${currentUi.outcome}</dt><dd>${project.caseFacts.outcome}</dd></div>
-            ${project.caseFacts.limitation ? `<div><dt>${currentUi.limitation}</dt><dd>${project.caseFacts.limitation}</dd></div>` : ""}
-            <div><dt>${currentUi.methods}</dt><dd>${project.methods.join(" · ")}</dd></div>
-          </dl>
-        </section>
+        ${project.linghangStudy ? "" : caseOverviewMarkup(project)}
 
         ${caseStory}
 

@@ -353,129 +353,34 @@
   function linghangStudy(project) {
     const study = project?.linghangStudy;
     if (!study) return "";
-
     return `
       <div class="linghang-study">
-        <section class="linghang-opening" aria-labelledby="linghang-opening-heading">
-          <p>${escapeHtml(study.opening.label)}</p>
-          <div>
-            <h2 id="linghang-opening-heading">${escapeHtml(study.opening.title)}</h2>
-            <p>${escapeHtml(study.opening.body)}</p>
-            <p class="linghang-opening-note">${escapeHtml(study.opening.note)}</p>
+        <figure class="linghang-sample" aria-labelledby="linghang-sample-title">
+          <div class="linghang-excerpt">
+            <header>
+              <p class="case-section-label">${escapeHtml(study.source)}</p>
+              <h2 id="linghang-sample-title">${escapeHtml(study.sampleTitle)}</h2>
+              <p>${escapeHtml(study.sampleText)}</p>
+            </header>
+            <dl class="linghang-fields">
+              ${study.fields.map(([label, value]) =>
+                `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`
+              ).join("")}
+            </dl>
           </div>
-        </section>
+          <figcaption>${escapeHtml(study.caption)}</figcaption>
+        </figure>
 
-        <section class="linghang-role-map" aria-label="${escapeHtml(study.labels.roleMap)}">
-          ${study.roleMap
-            .map(
-              (role, index) => `
-                <article class="linghang-role-card">
-                  <span>${String(index + 1).padStart(2, "0")}</span>
-                  <p>${escapeHtml(role.label)}</p>
-                  <h2>${escapeHtml(role.title)}</h2>
-                  <p>${escapeHtml(role.body)}</p>
-                </article>`,
-            )
-            .join("")}
-        </section>
-
-        <section class="linghang-workflow" aria-labelledby="linghang-workflow-heading">
-          <header class="linghang-section-heading">
-            <p>${escapeHtml(study.labels.workflow)}</p>
-            <div>
-              <h2 id="linghang-workflow-heading">${escapeHtml(study.labels.workflowTitle)}</h2>
-              <p>${escapeHtml(study.opening.body)}</p>
-            </div>
-          </header>
-          <ol class="linghang-workflow-list">
-            ${study.workflow
-              .map(
-                (step) => `
-                  <li class="linghang-workflow-step">
-                    <div class="linghang-workflow-index"><span>${escapeHtml(step.id)}</span><p>${escapeHtml(step.owner)}</p></div>
-                    <div class="linghang-workflow-main"><h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.action)}</p></div>
-                    <dl>
-                      <div><dt>${escapeHtml(study.labels.input)}</dt><dd>${escapeHtml(step.input)}</dd></div>
-                      <div><dt>${escapeHtml(study.labels.output)}</dt><dd>${escapeHtml(step.output)}</dd></div>
-                      ${step.gate ? `<div class="linghang-workflow-gate"><dt>${escapeHtml(study.labels.gate)}</dt><dd>${escapeHtml(step.gate)}</dd></div>` : ""}
-                    </dl>
-                  </li>`,
-              )
-              .join("")}
-          </ol>
-        </section>
-
-        <section class="linghang-scale" aria-labelledby="linghang-scale-heading">
-          <header class="linghang-section-heading">
-            <p>${escapeHtml(study.labels.scale)}</p>
-            <h2 id="linghang-scale-heading">${escapeHtml(study.labels.scaleTitle)}</h2>
-          </header>
-          <div class="linghang-metric-grid">
-            ${study.metrics
-              .map(
-                (metric) => `
-                  <article class="linghang-metric">
-                    <strong>${escapeHtml(metric.value)}</strong>
-                    <h3>${escapeHtml(metric.label)}</h3>
-                    <p>${escapeHtml(metric.basis)}</p>
-                    <small>${escapeHtml(metric.caution)}</small>
-                  </article>`,
-              )
-              .join("")}
-          </div>
-        </section>
-
-        <section class="linghang-workstreams" aria-labelledby="linghang-workstreams-heading">
-          <header class="linghang-section-heading">
-            <p>${escapeHtml(study.labels.workProduced)}</p>
-            <h2 id="linghang-workstreams-heading">${escapeHtml(study.labels.workProducedTitle)}</h2>
-          </header>
-          <div class="linghang-workstream-list">
-            ${study.workstreams
-              .map(
-                (item) => `
-                  <article class="linghang-workstream">
-                    <span>${escapeHtml(item.number)}</span>
-                    <h3>${escapeHtml(item.title)}</h3>
-                    <p>${escapeHtml(item.body)}</p>
-                  </article>`,
-              )
-              .join("")}
-          </div>
-        </section>
-
-        <section class="linghang-retrospective" aria-labelledby="linghang-retrospective-heading">
-          <header>
-            <p>${escapeHtml(study.retrospective.label)}</p>
-            <h2 id="linghang-retrospective-heading">${escapeHtml(study.retrospective.title)}</h2>
-            <p>${escapeHtml(study.retrospective.body)}</p>
-          </header>
-          <div class="linghang-assumption-grid">
-            ${study.retrospective.assumptions
-              .map(
-                (item, index) => `
-                  <article class="linghang-assumption">
-                    <span>${String(index + 1).padStart(2, "0")}</span>
-                    <h3>${escapeHtml(item.title)}</h3>
-                    <p>${escapeHtml(item.body)}</p>
-                  </article>`,
-              )
-              .join("")}
-          </div>
-          <p class="linghang-decision">${escapeHtml(study.retrospective.decision)}</p>
-        </section>
-
-        <aside class="linghang-boundaries" aria-labelledby="linghang-boundaries-heading">
-          <header>
-            <p>${escapeHtml(study.boundaries.label)}</p>
-            <h2 id="linghang-boundaries-heading">${escapeHtml(study.boundaries.title)}</h2>
-          </header>
-          <div>
-            ${study.boundaries.items
-              .map((item) => `<article><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.body)}</p></article>`)
-              .join("")}
-          </div>
-        </aside>
+        <div class="linghang-reflections">
+          <section aria-labelledby="linghang-action-title">
+            <h2 id="linghang-action-title">${escapeHtml(study.actionTitle)}</h2>
+            <p>${escapeHtml(study.action)}</p>
+          </section>
+          <section aria-labelledby="linghang-learning-title">
+            <h2 id="linghang-learning-title">${escapeHtml(study.learnTitle)}</h2>
+            <p>${escapeHtml(study.learn)}</p>
+          </section>
+        </div>
       </div>`;
   }
 
