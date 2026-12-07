@@ -24,7 +24,7 @@ test("Linghang presents one anonymised workbook entry with a screening decision 
 
 test("each language displays the record, authorship caption and reflection in the case itself", () => {
   const window = loadPortfolio();
-  const narrativeSections = ["title", "intro", "action", "learn"];
+  const narrativeSections = ["title", "intro", "action", "handoff", "planning", "tool", "learn"];
   const english = window.PORTFOLIO_I18N.en.projects.linghang.linghangStudy;
 
   for (const [language, expected] of Object.entries(recordValues)) {
@@ -36,7 +36,7 @@ test("each language displays the record, authorship caption and reflection in th
     for (const [label, value] of study.fields) {
       assert.ok(html.includes(label) && html.includes(value), `${language} is missing ${label}`);
     }
-    for (const field of ["sampleTitle", "caption", "actionTitle", "action", "learnTitle", "learn"]) {
+    for (const field of ["sampleTitle", "caption", "actionTitle", "action", "handoffTitle", "handoff", "planningTitle", "planning", "toolTitle", "tool", "learnTitle", "learn"]) {
       assert.ok(study[field].trim() && html.includes(study[field]), `${language} is missing ${field}`);
     }
     if (language !== "en") {

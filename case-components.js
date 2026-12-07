@@ -372,15 +372,22 @@
         </figure>
 
         <div class="linghang-reflections">
-          <section aria-labelledby="linghang-action-title">
-            <h2 id="linghang-action-title">${escapeHtml(study.actionTitle)}</h2>
-            <p>${escapeHtml(study.action)}</p>
-          </section>
-          <section aria-labelledby="linghang-learning-title">
-            <h2 id="linghang-learning-title">${escapeHtml(study.learnTitle)}</h2>
-            <p>${escapeHtml(study.learn)}</p>
-          </section>
+          ${[
+            [study.actionTitle, study.action],
+            [study.handoffTitle, study.handoff],
+            [study.planningTitle, study.planning],
+            [study.toolTitle, study.tool],
+          ].map(([title, body]) => `
+            <section>
+              <h2>${escapeHtml(title)}</h2>
+              <p>${escapeHtml(body)}</p>
+            </section>`).join("")}
         </div>
+
+        <section class="linghang-learning" aria-labelledby="linghang-learning-title">
+          <h2 id="linghang-learning-title">${escapeHtml(study.learnTitle)}</h2>
+          <p>${escapeHtml(study.learn)}</p>
+        </section>
       </div>`;
   }
 

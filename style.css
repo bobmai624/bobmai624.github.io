@@ -6950,7 +6950,8 @@ h3 {
 }
 
 .linghang-excerpt header > p:last-child,
-.linghang-reflections p {
+.linghang-reflections p,
+.linghang-learning p {
   max-width: 60ch;
   font-size: 1rem;
   line-height: 1.65;
@@ -6985,7 +6986,12 @@ h3 {
   margin-top: clamp(1.8rem, 3.5vw, 3.5rem);
 }
 
-.linghang-reflections section {
+.linghang-learning {
+  margin-top: clamp(1.8rem, 3.5vw, 3.5rem);
+}
+
+.linghang-reflections section,
+.linghang-learning {
   padding-top: 1rem;
   border-top: 1px solid var(--line);
 }
