@@ -2346,3 +2346,19 @@ Object.assign(window.PORTFOLIO_I18N.ja.caseFacts, {
     limitation: "友人関係からの募集、進行役の提示、固定されたタスク順序が結果を制限します。SUSは知覚された使いやすさを測るもので、スクロール減少や成績向上を証明しません。",
   },
 });
+
+window.PORTFOLIO_I18N.en.ui.surveyArticle = {
+  label: "Research article", count: "1 article",
+  title: "AI in University Education and the Course Feedback Survey",
+  summary: "A University of Melbourne course feedback survey. The full report is in preparation.",
+};
+window.PORTFOLIO_I18N.zh.ui.surveyArticle = {
+  label: "研究文章", count: "1 篇文章",
+  title: "大学教育中的 AI 与课程反馈调查",
+  summary: "墨尔本大学的课程反馈调查，完整报告正在整理中。",
+};
+window.PORTFOLIO_I18N.ja.ui.surveyArticle = {
+  label: "研究記事", count: "記事1本",
+  title: "大学教育におけるAIと授業アンケート",
+  summary: "メルボルン大学の授業アンケートを紹介します。詳しい報告は準備中です。",
+};

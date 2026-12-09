@@ -348,14 +348,26 @@
       </a>`;
   }
 
+  function surveyArticleHref() {
+    const path = "articles/ai-education-survey.html";
+    return currentLanguage === "en" ? path : `${path}?lang=${currentLanguage}`;
+  }
+
   function archiveGroupMarkup(group) {
+    const article = group.category.id === "ux-research" ? currentUi.surveyArticle : null;
     return `
       <section class="archive-group" aria-labelledby="archive-${group.category.id}">
         <header class="archive-group-heading reveal">
-          <p>${projectCountLabel(group.projects.length)}</p>
+          <p>${projectCountLabel(group.projects.length)}${article ? ` · ${article.count}` : ""}</p>
           <h3 id="archive-${group.category.id}">${group.category.label}</h3>
         </header>
         <div class="archive-group-list">
+          ${article ? `<a class="archive-card reveal" href="${surveyArticleHref()}">
+            <p class="archive-card-number" aria-hidden="true"></p>
+            <div><p class="archive-card-kicker">${article.label}</p><h3>${article.title}</h3></div>
+            <p class="archive-card-summary">${article.summary}</p>
+            <span aria-hidden="true">↗</span>
+          </a>` : ""}
           ${group.projects
             .map((project) => archiveCardMarkup(project, catalogueIndex(project.id)))
             .join("")}
@@ -891,6 +903,7 @@
                 </a>`,
             )
             .join("")}
+          ${project.id === "ai-for-education" ? `<a class="source-link" href="${surveyArticleHref()}"><span>${currentUi.surveyArticle.title}</span><span aria-hidden="true">↗</span></a>` : ""}
           <a class="source-link" href="${projectShareHref(project)}">
             <span>${currentUi.shareProject}</span><span aria-hidden="true">↗</span>
           </a>
