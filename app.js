@@ -935,6 +935,7 @@
       .join(" ");
     const caseStory = project.surveyArticle
       ? `<div class="survey-article-body">
+          ${caseComponents.surveyImages(project.surveyArticle)}
           <p>${project.surveyArticle.status}</p>
           <a class="source-link" data-project="ai-for-education" href="projects/ai-for-education.html"><span>${project.surveyArticle.relatedLabel}</span><span aria-hidden="true">↗</span></a>
         </div>`
@@ -945,7 +946,7 @@
         : project.libraryStudy
           ? libraryStudyMarkup(project)
           : project.educationStudy
-            ? caseComponents.educationStudy(project)
+            ? caseComponents.educationStudy(project, projectById("ai-education-survey").surveyArticle)
           : project.tidyTeddyStudy
             ? caseComponents.tidyTeddyStudy(project)
             : project.linghangStudy

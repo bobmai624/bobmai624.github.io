@@ -163,7 +163,27 @@
       </div>`;
   }
 
-  function educationStudy(project) {
+  function surveyImages(article) {
+    if (!article?.figures?.length) return "";
+    const figures = article.figures.map((figure) => `
+      <figure>
+        <a class="survey-image" href="${escapeHtml(figure.src)}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(article.openImageLabel)} · ${escapeHtml(figure.alt)}">
+          <img src="${escapeHtml(figure.src)}" alt="${escapeHtml(figure.alt)}" width="${figure.width}" height="${figure.height}" decoding="async" />
+        </a>
+        <figcaption>${escapeHtml(figure.caption)}</figcaption>
+      </figure>`).join("");
+
+    return `
+      <section class="survey-gallery" aria-labelledby="survey-gallery-heading">
+        <header>
+          <h2 id="survey-gallery-heading">${escapeHtml(article.galleryTitle)}</h2>
+          <a href="${escapeHtml(article.pdfHref)}" target="_blank" rel="noreferrer">${escapeHtml(article.pdfLabel)} <span aria-hidden="true">↗</span></a>
+        </header>
+        <div class="survey-figures">${figures}</div>
+      </section>`;
+  }
+
+  function educationStudy(project, article) {
     const study = project?.educationStudy;
     if (!study) return "";
     const pdf = project.sources?.find((source) => source.href.endsWith(".pdf"));
@@ -178,6 +198,8 @@
           </div>
           <p class="education-boundary-note">${escapeHtml(study.opening.note)}</p>
         </section>
+
+        ${surveyImages(article)}
 
         <section class="education-instruments" aria-label="${escapeHtml(study.opening.label)}">
           <article class="education-instrument-card education-instrument-card--live">
@@ -616,5 +638,5 @@
     </div>`;
   }
 
-  window.CaseComponents = { playableStage, playableFrame, tidyTeddyStudy, educationStudy, linghangStudy, coveStudy, futuresForecasts, futuresStudy };
+  window.CaseComponents = { playableStage, playableFrame, tidyTeddyStudy, surveyImages, educationStudy, linghangStudy, coveStudy, futuresForecasts, futuresStudy };
 })();

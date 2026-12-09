@@ -94,6 +94,51 @@ test("English, Chinese and Japanese include the same complete questionnaire stru
   }
 });
 
+test("the archive article and full case both show the three survey images in every language", () => {
+  const window = loadPortfolio();
+  const articleId = "ai-education-survey";
+  const base = window.PORTFOLIO_PROJECTS.find((item) => item.id === articleId).surveyArticle;
+  const project = window.PORTFOLIO_PROJECTS.find((item) => item.id === "ai-for-education");
+  const filenames = ["course-survey-feedback.png", "course-survey-q13.png", "course-survey-q2.png"];
+  const htmlText = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+  assert.deepEqual(Array.from(base.figures, ({ src }) => src.split("/").pop()).sort(), filenames);
+  for (const { src, width, height } of base.figures) {
+    const png = fs.readFileSync(src);
+    assert.equal(png.subarray(1, 4).toString(), "PNG", src);
+    assert.equal(png.readUInt32BE(16), width, src);
+    assert.equal(png.readUInt32BE(20), height, src);
+  }
+
+  for (const language of ["en", "zh", "ja"]) {
+    const copy = window.PORTFOLIO_I18N[language].projects[articleId].surveyArticle;
+    assert.equal(copy.figures.length, base.figures.length, language);
+    const figures = base.figures.map((figure, i) => ({ ...figure, ...copy.figures[i] }));
+    const article = { ...base, ...copy, figures };
+    const gallery = window.CaseComponents.surveyImages(article);
+    const fullCase = window.CaseComponents.educationStudy(project, article);
+    assert.ok(fullCase.includes(gallery.trim()), `the full case must display the ${language} gallery`);
+    assert.match(gallery, /<a\b[^>]*\bhref="files\/course-feedback-survey\.pdf"/);
+    for (const [i, figure] of figures.entries()) {
+      assert.ok(copy.figures[i].alt.trim() && copy.figures[i].caption.trim(), language);
+      if (language !== "en") {
+        assert.notEqual(figure.alt, base.figures[i].alt);
+        assert.notEqual(figure.caption, base.figures[i].caption);
+      }
+      const link = [...gallery.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
+        .find(([, href, body]) => href === figure.src && body.includes(`src="${figure.src}"`));
+      assert.ok(link, `clicking the ${language} image should open its original: ${figure.src}`);
+      const alt = link[2].match(/<img\b[^>]*\balt="([^"]+)"/)?.[1];
+      assert.equal(alt, htmlText(figure.alt));
+      assert.ok(gallery.includes(`<figcaption>${htmlText(figure.caption)}</figcaption>`), language);
+    }
+  }
+
+  const app = fs.readFileSync("app.js", "utf8");
+  assert.match(app, /caseComponents\.surveyImages\(project\.surveyArticle\)/);
+  assert.match(app, /caseComponents\.educationStudy\(project,\s*projectById\("ai-education-survey"\)\.surveyArticle\)/);
+});
+
 test("small feedback labels keep AA contrast on the new light panels", () => {
   const styles = fs.readFileSync("style.css", "utf8");
   const labelColor = styles.match(/--education-rust:\s*(#[0-9a-f]{6})/i)?.[1];

@@ -1781,6 +1781,33 @@ window.PORTFOLIO_PROJECTS = [
     surveyArticle: {
       label: "Research article",
       status: "I’m preparing the full survey report.",
+      galleryTitle: "The questionnaire and the feedback brief",
+      openImageLabel: "Open full-size image",
+      pdfLabel: "Read the full questionnaire (PDF)",
+      pdfHref: "files/course-feedback-survey.pdf",
+      figures: [
+        {
+          src: "assets/projects/professional/course-survey-q2.png",
+          width: 1820,
+          height: 1320,
+          caption: "Question 2 asked students how clearly they understood the standard expected of their assignments.",
+          alt: "Blank questionnaire item 2. Five choices range from strongly disagree to strongly agree.",
+        },
+        {
+          src: "assets/projects/professional/course-survey-q13.png",
+          width: 1520,
+          height: 866,
+          caption: "In question 13, students could name one change they would make to the course and explain it in their own words.",
+          alt: "Blank open-ended question asking what the course should improve first, with a prompt for a short, specific answer.",
+        },
+        {
+          src: "assets/projects/professional/course-survey-feedback.png",
+          width: 800,
+          height: 295,
+          caption: "In my feedback brief, I paired a concern about unclear assignment criteria with a suggestion to show students an example structure.",
+          alt: "Two panels link a feedback theme about assignment expectations to a proposal for clearer instructions, priorities and an example.",
+        },
+      ],
       relatedLabel: "View the AI for Education research project",
     },
   },
