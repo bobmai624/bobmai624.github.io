@@ -16,7 +16,8 @@ test("the share-page generator creates one independently identified page per pro
 
   const pages = fs.readdirSync(outputDirectory).filter((name) => name.endsWith(".html"));
   const catalogue = loadPortfolio().PORTFOLIO_PROJECTS;
-  assert.equal(pages.length, 18);
+  assert.equal(pages.length, catalogue.length);
+  assert.ok(pages.includes("ai-education-survey.html"), "the survey article needs a native share link");
   assert.ok(pages.includes("ai-futures.html"), "the course case needs a shareable page");
   for (const page of pages) {
     const html = fs.readFileSync(path.join(outputDirectory, page), "utf8");

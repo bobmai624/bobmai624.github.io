@@ -1584,7 +1584,7 @@ Object.assign(window.PORTFOLIO_I18N.ja.site, {
 
 window.PORTFOLIO_I18N.en.projects = window.PORTFOLIO_I18N.en.projects || {};
 if (window.PORTFOLIO_PROJECTS) {
-  for (const id of ["ai-for-education", "tidyteddy", "linghang", "cove"]) {
+  for (const id of ["ai-for-education", "tidyteddy", "linghang", "cove", "ai-education-survey"]) {
     const project = window.PORTFOLIO_PROJECTS.find((item) => item.id === id);
     window.PORTFOLIO_I18N.en.projects[id] = {
       title: project.title,
@@ -1596,6 +1596,7 @@ if (window.PORTFOLIO_PROJECTS) {
       role: project.role,
       methods: [...project.methods],
       sections: project.sections.map((section) => ({ ...section })),
+      ...(project.surveyArticle ? { surveyArticle: { ...project.surveyArticle } } : {}),
       ...(project.educationStudy ? { educationStudy: JSON.parse(JSON.stringify(project.educationStudy)) } : {}),
       ...(project.tidyTeddyStudy ? { tidyTeddyStudy: JSON.parse(JSON.stringify(project.tidyTeddyStudy)) } : {}),
       ...(project.linghangStudy ? { linghangStudy: JSON.parse(JSON.stringify(project.linghangStudy)) } : {}),
@@ -1606,6 +1607,23 @@ if (window.PORTFOLIO_PROJECTS) {
 }
 
 Object.assign(window.PORTFOLIO_I18N.zh.projects, {
+  "ai-education-survey": {
+    title: "大学教育中的 AI 与课程反馈调查",
+    displayTitle: "大学教育中的 AI <wbr />与课程反馈调查",
+    shortTitle: "AI 与大学教育调查",
+    year: "2026",
+    kicker: "研究文章",
+    summary: "在墨尔本大学担任研究助理期间，我参与设计了课程反馈问卷，并分析了学生写下的意见。学生对考核和授课方式的反馈，为我们讨论人工智能在大学教学中的作用提供了参考。",
+    meaning: "墨尔本大学的课程反馈调查。",
+    role: "墨尔本大学研究助理",
+    methods: ["问卷设计", "开放题回答编码"],
+    sections: [],
+    surveyArticle: {
+      label: "研究文章",
+      status: "完整的调查报告正在整理中。",
+      relatedLabel: "查看人工智能与大学教育研究项目",
+    },
+  },
   "ai-for-education": {
     title: "AI 教育研究",
     displayTitle: "AI 教育研究",
@@ -1725,6 +1743,23 @@ Object.assign(window.PORTFOLIO_I18N.zh.projects, {
 });
 
 Object.assign(window.PORTFOLIO_I18N.ja.projects, {
+  "ai-education-survey": {
+    title: "大学教育におけるAIと授業アンケート",
+    displayTitle: "大学教育におけるAIと<wbr />授業アンケート",
+    shortTitle: "AIと大学教育の授業アンケート",
+    year: "2026",
+    kicker: "研究記事",
+    summary: "メルボルン大学で研究助手を務めた際、授業アンケートの設計に携わり、学生の自由記述を分析しました。課題の評価や授業の進め方に関する学生の声をもとに、大学教育におけるAIの役割を議論しました。",
+    meaning: "メルボルン大学の授業アンケートです。",
+    role: "メルボルン大学リサーチアシスタント",
+    methods: ["質問紙の設計", "自由記述のコーディング"],
+    sections: [],
+    surveyArticle: {
+      label: "研究記事",
+      status: "調査報告の全文を準備しています。",
+      relatedLabel: "AIと大学教育の研究プロジェクトを見る",
+    },
+  },
   "ai-for-education": {
     title: "教育におけるAI活用の研究",
     displayTitle: "教育における<wbr />AI活用の研究",
@@ -2274,6 +2309,13 @@ window.PORTFOLIO_I18N.ja.projects.cove = {
 };
 
 Object.assign(window.PORTFOLIO_I18N.zh.caseFacts, {
+  "ai-education-survey": {
+    context: "墨尔本大学学生的课程反馈",
+    ownership: "文章记录了我以研究助理身份参与的调查。",
+    contribution: "我参与设计问卷，并分析学生写下的回答。",
+    evidence: "课程反馈问卷和为教学讨论整理的反馈简报。",
+    outcome: "墨尔本大学的课程反馈调查，完整报告正在整理中。",
+  },
   "ai-for-education": {
     context: "大学研究助理工作 · AI 辅助教育与学生课程体验",
     ownership: "墨尔本大学 HCI 研究项目中的个人贡献",
@@ -2311,6 +2353,13 @@ Object.assign(window.PORTFOLIO_I18N.zh.caseFacts, {
 });
 
 Object.assign(window.PORTFOLIO_I18N.ja.caseFacts, {
+  "ai-education-survey": {
+    context: "メルボルン大学の学生による授業へのフィードバック",
+    ownership: "研究助手として携わった調査についての記事です。",
+    contribution: "質問紙の設計に携わり、学生の自由記述を分析しました。",
+    evidence: "授業アンケートの質問紙と、議論のためにまとめたフィードバックの要約。",
+    outcome: "メルボルン大学の授業アンケートを紹介します。詳しい報告は準備中です。",
+  },
   "ai-for-education": {
     context: "大学でのリサーチアシスタント業務 · AI支援教育と授業体験",
     ownership: "メルボルン大学のHCI研究プロジェクトにおける担当部分",
@@ -2346,19 +2395,3 @@ Object.assign(window.PORTFOLIO_I18N.ja.caseFacts, {
     limitation: "友人関係からの募集、進行役の提示、固定されたタスク順序が結果を制限します。SUSは知覚された使いやすさを測るもので、スクロール減少や成績向上を証明しません。",
   },
 });
-
-window.PORTFOLIO_I18N.en.ui.surveyArticle = {
-  label: "Research article", count: "1 article",
-  title: "AI in University Education and the Course Feedback Survey",
-  summary: "A University of Melbourne course feedback survey. The full report is in preparation.",
-};
-window.PORTFOLIO_I18N.zh.ui.surveyArticle = {
-  label: "研究文章", count: "1 篇文章",
-  title: "大学教育中的 AI 与课程反馈调查",
-  summary: "墨尔本大学的课程反馈调查，完整报告正在整理中。",
-};
-window.PORTFOLIO_I18N.ja.ui.surveyArticle = {
-  label: "研究記事", count: "記事1本",
-  title: "大学教育におけるAIと授業アンケート",
-  summary: "メルボルン大学の授業アンケートを紹介します。詳しい報告は準備中です。",
-};

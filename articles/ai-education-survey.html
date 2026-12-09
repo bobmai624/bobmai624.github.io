@@ -2,75 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>AI in University Education and the Course Feedback Survey — Bowen Mai</title>
-  <meta name="description" content="Bowen Mai’s article on the course feedback survey from the University of Melbourne AI for Education research project.">
-  <link rel="canonical" href="https://bobmai624.github.io/articles/ai-education-survey.html">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="AI in University Education and the Course Feedback Survey — Bowen Mai">
-  <meta property="og:description" content="Bowen Mai’s article on the course feedback survey from the University of Melbourne AI for Education research project.">
-  <meta property="og:url" content="https://bobmai624.github.io/articles/ai-education-survey.html">
-  <link rel="stylesheet" href="../style.css">
-  <style>
-    .article-header { display:flex; justify-content:space-between; align-items:baseline; padding:1.35rem var(--gutter); border-bottom:1px solid var(--line); }
-    .article-header a:last-child { font-size:.9rem; }
-    main { max-width:60rem; margin:0 auto; padding:clamp(3rem,8vw,7rem) var(--gutter) 6rem; }
-    .article-kicker, .status { color:var(--muted); font-size:.9rem; }
-    article h1 { max-width:22ch; margin:.5em 0; font-size:clamp(2.1rem,4.8vw,4rem); line-height:1.1; font-weight:500; letter-spacing:-.04em; text-wrap:balance; }
-    html:not([lang="en"]) article h1 { letter-spacing:0; line-height:1.25; }
-    .intro { max-width:60ch; margin:1.5rem 0 2rem; font-size:clamp(1.05rem,2vw,1.3rem); line-height:1.65; }
-    .status { border-top:1px solid var(--line); padding-top:1rem; }
-    .related { display:inline-block; margin-top:.85rem; text-decoration:underline; text-underline-offset:.25em; }
-  </style>
-  <script src="../language-session.js"></script>
-</head>
-<body>
-  <header class="article-header">
-    <a href="../index.html#work" class="brand-name" data-route="work">Bowen Mai</a>
-    <a href="../index.html#archive" data-route="archive"><span aria-hidden="true">← </span><span data-text="archive">Archive</span></a>
-  </header>
-  <main>
-    <article aria-labelledby="article-title">
-      <p class="article-kicker" data-text="section">UX Research · Article</p>
-      <h1 id="article-title" data-text="title">AI in University Education and the Course Feedback Survey</h1>
-      <p class="intro" data-text="intro">As a research assistant at the University of Melbourne, I helped design a course feedback questionnaire and analyse students’ written responses. Their comments on assessment and teaching informed our discussions about the role of AI in university education.</p>
-      <p class="status" data-text="status">I’m preparing the full survey report.</p>
-      <a class="related" href="../index.html#project/ai-for-education" data-route="project/ai-for-education"><span data-text="project">View the AI for Education research project</span> <span aria-hidden="true">→</span></a>
-    </article>
-  </main>
-  <label class="language-control" for="language-select">
-    <span class="visually-hidden" data-text="language">Language</span>
-    <select id="language-select"><option value="en">EN</option><option lang="zh" value="zh">中文</option><option lang="ja" value="ja">日本語</option></select>
-  </label>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Education Survey — Bowen Mai</title>
+  <link rel="canonical" href="https://bobmai624.github.io/projects/ai-education-survey.html">
   <script>
-    const elements = document.querySelectorAll('[data-text]');
-    const translations = {
-      en: Object.fromEntries(Array.from(elements, element => [element.dataset.text, element.textContent])),
-      zh: {
-        archive: '作品档案', section: '用户体验研究 · 文章', title: '大学教育中的 AI 与课程反馈调查',
-        intro: '在墨尔本大学担任研究助理期间，我参与设计了课程反馈问卷，并分析了学生写下的意见。学生对考核和授课方式的反馈，为我们讨论人工智能在大学教学中的作用提供了参考。',
-        status: '完整的调查报告正在整理中。', project: '查看人工智能与大学教育研究项目', language: '语言'
-      },
-      ja: {
-        archive: 'アーカイブ', section: 'ユーザー体験の調査 · 記事', title: '大学教育におけるAIと授業アンケート',
-        intro: 'メルボルン大学で研究助手を務めた際、授業アンケートの設計に携わり、学生の自由記述を分析しました。課題の評価や授業の進め方に関する学生の声をもとに、大学教育におけるAIの役割を議論しました。',
-        status: '調査報告の全文を準備しています。', project: 'AIと大学教育の研究プロジェクトを見る', language: '言語'
-      }
-    };
-    const select = document.querySelector('#language-select');
-    function displayLanguage(language) {
-      const copy = translations[language];
-      document.documentElement.lang = language;
-      document.title = copy.title + ' — Bowen Mai';
-      for (const element of elements) element.textContent = copy[element.dataset.text];
-      const query = language === 'en' ? '' : '?lang=' + language;
-      for (const link of document.querySelectorAll('[data-route]')) {
-        link.href = '../index.html' + query + '#' + link.dataset.route;
-      }
-      select.value = language;
-    }
-    displayLanguage(window.PORTFOLIO_LANGUAGE_SESSION.begin());
-    select.addEventListener('change', () => displayLanguage(select.value));
+    const lang = new URLSearchParams(location.search).get("lang");
+    const query = ["zh", "ja"].includes(lang) ? "?lang=" + lang : "";
+    location.replace("../index.html" + query + "#project/ai-education-survey");
   </script>
-</body>
+  <noscript><meta http-equiv="refresh" content="0; url=../index.html#project/ai-education-survey"></noscript>
+</head>
+<body><p><a href="../index.html#project/ai-education-survey">Open the AI Education Survey in the portfolio</a></p></body>
 </html>

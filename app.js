@@ -342,32 +342,20 @@
     return `
       <a class="archive-card reveal" ${routeAttributes}>
         <p class="archive-card-number">${twoDigits(index + 1)}</p>
-        <div><p class="archive-card-kicker">${project.year}</p><h3>${project.shortTitle}</h3></div>
+        <div><p class="archive-card-kicker">${project.year}${project.surveyArticle ? ` · ${project.surveyArticle.label}` : ""}</p><h3>${project.shortTitle}</h3></div>
         <p class="archive-card-summary">${project.caseFacts.outcome}</p>
         <span aria-hidden="true">↗</span>
       </a>`;
   }
 
-  function surveyArticleHref() {
-    const path = "articles/ai-education-survey.html";
-    return currentLanguage === "en" ? path : `${path}?lang=${currentLanguage}`;
-  }
-
   function archiveGroupMarkup(group) {
-    const article = group.category.id === "ux-research" ? currentUi.surveyArticle : null;
     return `
       <section class="archive-group" aria-labelledby="archive-${group.category.id}">
         <header class="archive-group-heading reveal">
-          <p>${projectCountLabel(group.projects.length)}${article ? ` · ${article.count}` : ""}</p>
+          <p>${projectCountLabel(group.projects.length)}</p>
           <h3 id="archive-${group.category.id}">${group.category.label}</h3>
         </header>
         <div class="archive-group-list">
-          ${article ? `<a class="archive-card reveal" href="${surveyArticleHref()}">
-            <p class="archive-card-number" aria-hidden="true"></p>
-            <div><p class="archive-card-kicker">${article.label}</p><h3>${article.title}</h3></div>
-            <p class="archive-card-summary">${article.summary}</p>
-            <span aria-hidden="true">↗</span>
-          </a>` : ""}
           ${group.projects
             .map((project) => archiveCardMarkup(project, catalogueIndex(project.id)))
             .join("")}
@@ -903,7 +891,7 @@
                 </a>`,
             )
             .join("")}
-          ${project.id === "ai-for-education" ? `<a class="source-link" href="${surveyArticleHref()}"><span>${currentUi.surveyArticle.title}</span><span aria-hidden="true">↗</span></a>` : ""}
+          ${project.id === "ai-for-education" ? `<a class="source-link" data-project="ai-education-survey" href="projects/ai-education-survey.html"><span>${projectById("ai-education-survey").title}</span><span aria-hidden="true">↗</span></a>` : ""}
           <a class="source-link" href="${projectShareHref(project)}">
             <span>${currentUi.shareProject}</span><span aria-hidden="true">↗</span>
           </a>
@@ -945,7 +933,12 @@
     ]
       .filter(Boolean)
       .join(" ");
-    const caseStory = project.lightStudy
+    const caseStory = project.surveyArticle
+      ? `<div class="survey-article-body">
+          <p>${project.surveyArticle.status}</p>
+          <a class="source-link" data-project="ai-for-education" href="projects/ai-for-education.html"><span>${project.surveyArticle.relatedLabel}</span><span aria-hidden="true">↗</span></a>
+        </div>`
+      : project.lightStudy
       ? lightStudyMarkup(project)
       : project.investmentStudy
         ? investmentStudyMarkup(project)
@@ -977,11 +970,11 @@
           ${project.futuresStudy
             ? `<div class="case-proposition"><p>${project.meaning}</p>
                 <button type="button" class="futures-statement-jump" aria-controls="futures-statements">${project.futuresStudy.statements.jump} <span aria-hidden="true">↓</span></button></div>`
-            : `<p class="case-proposition">${project.linghangStudy?.intro || project.meaning}</p>`}
+            : `<p class="case-proposition">${project.linghangStudy?.intro || (project.surveyArticle ? project.summary : project.meaning)}</p>`}
         </header>
         ${project.futuresStudy ? caseComponents.futuresForecasts(project) : ""}
 
-        ${project.linghangStudy ? "" : caseOverviewMarkup(project)}
+        ${project.linghangStudy || project.surveyArticle ? "" : caseOverviewMarkup(project)}
 
         ${caseStory}
 
@@ -1071,17 +1064,21 @@
 
   function closeProject({ restoreFocus = true, updateHistory = true } = {}) {
     if (caseStudy.hidden) return;
+    const survey = projectById(caseStudy.dataset.projectId)?.surveyArticle;
     const transitionFinished = transition(() => {
       hideProject();
       restoreHomeMeta();
     });
     if (updateHistory && window.location.hash.startsWith("#project/")) {
-      history.pushState({}, "", "#work");
+      history.pushState({}, "", survey ? "#archive-ux-research" : "#work");
     }
     if (restoreFocus) {
       const returnTarget = lastProjectTriggerId
         ? document.querySelector(`[data-project="${lastProjectTriggerId}"]`)
         : null;
+      if (survey && returnTarget) {
+        transitionFinished.then(() => returnTarget.scrollIntoView({ block: "nearest", behavior: "instant" }));
+      }
       focusWhenReady(returnTarget || document.querySelector("#work-heading"), transitionFinished);
     }
   }
@@ -1223,6 +1220,14 @@
     closeProject({ restoreFocus: false, updateHistory: false });
     closeResume({ restoreFocus: false, updateHistory: false });
     closeContact({ restoreFocus: false, updateHistory: false });
+
+    if (window.location.hash.startsWith("#archive-")) {
+      const heading = document.getElementById(window.location.hash.slice(1));
+      const group = heading?.closest(".archive-group");
+      if (group) {
+        window.requestAnimationFrame(() => group.scrollIntoView({ block: "start", behavior: "instant" }));
+      }
+    }
   }
 
   function setupReveal() {

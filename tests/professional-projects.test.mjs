@@ -18,8 +18,8 @@ test("the professional projects remain independent cases in their requested cate
     ["ai-for-education", "vita", "signal-aftershock", "financial-feasibility"],
   );
   assert.equal(partition.selected.length, 4);
-  assert.equal(partition.archive.length, 14);
-  assert.equal(window.PORTFOLIO_PROJECTS.length, 18);
+  assert.equal(partition.archive.length, 15);
+  assert.equal(window.PORTFOLIO_PROJECTS.length, 19);
 
   for (const [id, category] of Object.entries(expectedProjects)) {
     const project = window.PORTFOLIO_PROJECTS.find((item) => item.id === id);

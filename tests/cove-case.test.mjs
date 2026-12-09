@@ -10,8 +10,8 @@ test("Cove is a complete UI/UX Archive case without displacing selected work", (
 
   assert.ok(cove, "Cove project is missing");
   assert.equal(cove.category, "digital-interaction");
-  assert.equal(window.PORTFOLIO_PROJECTS.length, 18);
-  assert.equal(partition.archive.length, 14);
+  assert.equal(window.PORTFOLIO_PROJECTS.length, 19);
+  assert.equal(partition.archive.length, 15);
   assert.deepEqual(
     Array.from(partition.selected, (project) => project.id),
     ["ai-for-education", "vita", "signal-aftershock", "financial-feasibility"],

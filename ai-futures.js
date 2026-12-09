@@ -505,7 +505,11 @@
       cover: { src: art + "friction-zone.webp", alt: copy.coverAlt }, coverCaption: copy.coverCaption,
       sections: [], media: [], sources, caseFacts: copy.caseFacts, futuresStudy: copy.study,
     };
-    if (language === "en") window.PORTFOLIO_PROJECTS.push(project);
+    if (language === "en") {
+      // The published catalogue places this course case immediately after Cove.
+      const afterCove = window.PORTFOLIO_PROJECTS.findIndex((item) => item.id === "cove") + 1;
+      window.PORTFOLIO_PROJECTS.splice(afterCove, 0, project);
+    }
     window.PORTFOLIO_I18N[language].projects[id] = project;
     window.PORTFOLIO_I18N[language].caseFacts[id] = copy.caseFacts;
     window.PORTFOLIO_STUDENT_COPY[language].projects[id] = { summary: copy.summary, meaning: copy.meaning, role: copy.role };

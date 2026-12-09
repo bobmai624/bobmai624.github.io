@@ -571,7 +571,7 @@
     },
   };
 
-  const professionalProjectIds = ["ai-for-education", "tidyteddy", "linghang", "cove"];
+  const professionalProjectIds = ["ai-education-survey", "ai-for-education", "tidyteddy", "linghang", "cove"];
   for (const id of professionalProjectIds) {
     const baseProject = global.PORTFOLIO_PROJECTS.find((project) => project.id === id);
     copy.en.projects[id] = {

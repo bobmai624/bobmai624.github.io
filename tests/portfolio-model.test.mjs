@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { loadPortfolio } from "../scripts/load-portfolio.mjs";
 
-test("the home model selects four evidence-led cases and archives the remaining fourteen", () => {
+test("the home model keeps four featured cases and fifteen distinct archive entries", () => {
   const window = loadPortfolio();
 
   const model = window.PortfolioModel.partitionProjects(window.PORTFOLIO_PROJECTS);
@@ -10,11 +10,11 @@ test("the home model selects four evidence-led cases and archives the remaining 
     Array.from(model.selected, (project) => project.id),
     ["ai-for-education", "vita", "signal-aftershock", "financial-feasibility"],
   );
-  assert.equal(model.archive.length, 14);
-  assert.equal(new Set([...model.selected, ...model.archive].map((project) => project.id)).size, 18);
+  assert.equal(model.archive.length, 15);
+  assert.equal(new Set([...model.selected, ...model.archive].map((project) => project.id)).size, 19);
 });
 
-test("the fourteen supporting projects are grouped by their existing practice categories", () => {
+test("the archive groups fourteen supporting projects and one article by practice category", () => {
   const window = loadPortfolio();
 
   const partition = window.PortfolioModel.partitionProjects(window.PORTFOLIO_PROJECTS);
@@ -27,7 +27,7 @@ test("the fourteen supporting projects are grouped by their existing practice ca
     Array.from(groups, (group) => group.category.id),
     ["digital-interaction", "ux-research", "visual-editorial", "spatial-material", "strategy"],
   );
-  assert.equal(groups.flatMap((group) => group.projects).length, 14);
+  assert.equal(groups.flatMap((group) => group.projects).length, 15);
   assert.deepEqual(
     Array.from(groups.flatMap((group) => group.projects), (project) => project.id),
     [
@@ -36,6 +36,7 @@ test("the fourteen supporting projects are grouped by their existing practice ca
       "library-evaluation",
       "booking-systems",
       "ai-futures",
+      "ai-education-survey",
       "film-to-book",
       "colour-systems",
       "melbourne-motion",
@@ -47,6 +48,22 @@ test("the fourteen supporting projects are grouped by their existing practice ca
       "linghang",
     ],
   );
+});
+
+test("the survey article has its own catalogue identity and translated introduction", () => {
+  const window = loadPortfolio();
+  const id = "ai-education-survey";
+  const article = window.PORTFOLIO_PROJECTS.find((project) => project.id === id);
+  assert.equal(article?.category, "ux-research");
+  assert.equal(article.caseHref, undefined, "the article should open in the native project viewer");
+  assert.equal(window.PORTFOLIO_PROJECTS.indexOf(article) + 1, 19);
+  assert.equal(window.PortfolioModel.projectSharePath(article), "projects/ai-education-survey.html");
+  const copy = ["en", "zh", "ja"].map((language) => window.PORTFOLIO_I18N[language].projects[id]);
+  for (const project of copy) {
+    assert.ok(project.summary?.trim());
+    assert.ok(project.surveyArticle.status?.trim());
+  }
+  assert.equal(new Set(copy.map((project) => project.surveyArticle.status)).size, 3);
 });
 
 test("every project exposes a comparable responsibility and evidence record", () => {

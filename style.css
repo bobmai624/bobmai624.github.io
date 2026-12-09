@@ -7094,3 +7094,33 @@ h3 {
     overflow-wrap: anywhere;
   }
 }
+
+.archive-group { scroll-margin-top: 5rem; }
+.case-article--ai-education-survey .case-hero {
+  min-height: 0;
+  justify-content: flex-start;
+  gap: 1.35rem;
+  padding-bottom: clamp(2rem, 5vw, 4.5rem);
+}
+.case-article--ai-education-survey .case-hero h1 {
+  max-width: 25ch;
+  margin: .5em 0 0;
+  padding: 0;
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.case-article--ai-education-survey .case-proposition {
+  max-width: 65ch;
+  margin: 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.6;
+  letter-spacing: normal;
+}
+.survey-article-body {
+  padding: clamp(2rem, 5vw, 4.5rem) var(--gutter);
+}
+.survey-article-body .source-link {
+  max-width: 48rem;
+  margin-top: 1.25rem;
+}

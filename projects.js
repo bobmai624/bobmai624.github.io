@@ -1762,9 +1762,38 @@ window.PORTFOLIO_PROJECTS = [
       { label: "Interactive Figma prototype", href: "https://www.figma.com/proto/XFASIQspeYQqV045ZIc53S/prototype?node-id=286-1171&scaling=scale-down&content-scaling=fixed&starting-point-node-id=286%3A1171", labels: { zh: "Figma 交互原型", ja: "Figmaインタラクティブプロトタイプ" }, supplementary: true, sharedAttribution: true, external: true, presentation: false, restricted: false },
     ],
   },
+  {
+    id: "ai-education-survey",
+    title: "AI in University Education and the Course Feedback Survey",
+    displayTitle: "AI in University Education and the Course Feedback Survey",
+    shortTitle: "AI in Education Survey",
+    category: "ux-research",
+    year: "2026",
+    kicker: "Research article",
+    summary: "As a research assistant at the University of Melbourne, I helped design a course feedback questionnaire and analyse students’ written responses. Their comments on assessment and teaching informed our discussions about the role of AI in university education.",
+    meaning: "A University of Melbourne course feedback survey.",
+    role: "Research assistant at the University of Melbourne",
+    methods: ["Questionnaire design", "Open-text coding"],
+    cover: { src: "assets/projects/professional/ai-education-cover.svg", alt: "Student course feedback in the AI for Education research project" },
+    media: [],
+    sections: [],
+    sources: [],
+    surveyArticle: {
+      label: "Research article",
+      status: "I’m preparing the full survey report.",
+      relatedLabel: "View the AI for Education research project",
+    },
+  },
 ];
 
 const caseFacts = {
+  "ai-education-survey": {
+    context: "Student course feedback at the University of Melbourne",
+    ownership: "My article about a survey I contributed to as a research assistant.",
+    contribution: "I helped design the questionnaire and analyse students’ written responses.",
+    evidence: "Course feedback questionnaires and a feedback summary prepared for discussion.",
+    outcome: "A University of Melbourne course feedback survey. The full report is in preparation.",
+  },
   vita: {
     context: "University group project · responsible-AI interaction concept",
     ownership: "Four-person team; shared concept, research, testing and presentation",
